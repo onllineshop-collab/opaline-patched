@@ -157,6 +157,10 @@ final class SABRSegmentCollector {
         guard !request.isInit else {
             return
         }
+        updateDeliveredRange(for: header)
+    }
+
+    private func updateDeliveredRange(for header: MediaHeader) {
         deliveredRange = SABRBufferedRange(
             format: request.format,
             startMs: header.startMs,
